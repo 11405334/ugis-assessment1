@@ -13,7 +13,7 @@ start_time = perf_counter()
 ''' --- ALL CODE MUST BE INSIDE HERE --- '''
 from geopandas import read_file
 from geopandas import read_file, GeoSeries
-
+world = read_file("data/natural-earth/ne_10m_admin_0_countries.shp")
 
 
 
