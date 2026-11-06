@@ -1,6 +1,6 @@
 """
 Understanding GIS: Assessment 1
-@author [INSERT STUDENT NUMBER HERE]
+@Tasmia Chowdhury [11405334]
 """
 from time import perf_counter
 
@@ -11,6 +11,9 @@ start_time = perf_counter()
 
 
 ''' --- ALL CODE MUST BE INSIDE HERE --- '''
+from geopandas import read_file
+
+
 
 
 # --- NO CODE BELOW HERE ---
