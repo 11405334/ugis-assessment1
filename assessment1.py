@@ -15,13 +15,12 @@ from geopandas import read_file
 from geopandas import read_file, GeoSeries
 world = read_file("data/natural-earth/ne_10m_admin_0_countries.shp")
 print(world.columns)
-names = world[NAME_EN]
-for country_a in world.geometry:
-    for country_b in world.geometry:
-        if country_a touches(country_b):
-           
-        
-    
+names = world['NAME_EN']
+for country_a in world.interrows:
+    for country_b in world.iterrows:
+        if country_a touches (country_b):
+            print ('NAME_EN'(country_a),(country_b))
+            
 
 
 
