@@ -12,6 +12,7 @@ start_time = perf_counter()
 
 ''' --- ALL CODE MUST BE INSIDE HERE --- '''
 from geopandas import read_file
+from geopandas import read_file, GeoSeries
 
 
 
