@@ -20,6 +20,7 @@ for a, country_a in world.iterrows():
       for b, country_b in world.iterrows():
             if country_a.geometry.touches(country_b.geometry):
                 print(country_a['NAME_EN'],'touches',country_b['NAME_EN'])
+                borders = (country_a).intersection(country_b)
                 print (borders(country_a),country_b)
                 
                 
