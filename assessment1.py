@@ -29,9 +29,10 @@ for a, country_a in world.iterrows():
                         end_longitude = segment.coords[1][0]
                         end_latitude = segment.coords[1][1]
                         print(f"from:{segment.coords[0]}\tto:{segment.coords[1]}")
-                        distance = g.inv(start_longitude, start_latitude, end_longitude, end_latitude)[2]
-                        print(distance)
-border_list.sort(shortest_to_longest)
+                        distance = append.g.inv(start_longitude, start_latitude, end_longitude, end_latitude)[2]
+                        
+                        print(distance)              
+                        print(f"Minimum distance: {min(distance):,.0f}m.")
 # --- NO CODE BELOW HERE ---
 
 # report runtime
