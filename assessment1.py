@@ -22,15 +22,15 @@ for a, country_a in world.iterrows():
             if country_a.geometry.touches(country_b.geometry):
                 print(country_a['NAME_EN'],'touches',country_b['NAME_EN'])
                 borders = country_a.geometry.intersection(country_b.geometry)
-                print(borders)
                 g = Geod(ellps='WGS84')
-                    for segment in border.geoms:
-                distance = g.inv(start_longitude, start_latitude, end_longitide, end_latitude)[2]
-                print(distance)
-                
-                
-            
-                
+                for segment in borders.geoms:
+                        start_longitude = segment.coords[0][0]
+                        start_latitude = segment.coords[0][1]
+                        end_longitude = segment.coords[1][0]
+                        end_latitude = segment.coords[1][1]
+                        print(f"from:{segment.coords[0]}\tto:{segment.coords[1]}")
+                        distance = g.inv(start_longitude, start_latitude, end_longitude, end_latitude)[2]
+                        print(distance)
 
 # --- NO CODE BELOW HERE ---
 
