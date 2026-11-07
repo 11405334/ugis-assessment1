@@ -31,7 +31,7 @@ for a, country_a in world.iterrows():
                         print(f"from:{segment.coords[0]}\tto:{segment.coords[1]}")
                         distance = g.inv(start_longitude, start_latitude, end_longitude, end_latitude)[2]
                         print(distance)
-
+border_list.sort(shortest_to_longest)
 # --- NO CODE BELOW HERE ---
 
 # report runtime
