@@ -31,7 +31,8 @@ for a, country_a in world.iterrows():
                         end_latitude = segment.coords[1][1]
                         print(f"from:{segment.coords[0]}\tto:{segment.coords[1]}")
                         distance = g.inv(start_longitude, start_latitude, end_longitude, end_latitude)[2]
-                        distances.append(distance)
+                        if distance < 0:
+                            distances.append(distance)
                         print (distance)
                         print(f"Minimum border distance: {min(distances):,.0f}m.")
 # --- NO CODE BELOW HERE ---
