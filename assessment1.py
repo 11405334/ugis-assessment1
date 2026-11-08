@@ -17,7 +17,7 @@ from pyproj import Geod
 world = read_file("data/natural-earth/ne_10m_admin_0_countries.shp")
 print(world.columns)
 names = world['NAME_EN']
-distances = []
+distances = [0]
 for a, country_a in world.iterrows():
       for b, country_b in world.iterrows():
             if country_a.geometry.touches(country_b.geometry):
@@ -31,10 +31,10 @@ for a, country_a in world.iterrows():
                         end_latitude = segment.coords[1][1]
                         print(f"from:{segment.coords[0]}\tto:{segment.coords[1]}")
                         distance = g.inv(start_longitude, start_latitude, end_longitude, end_latitude)[2]
-                        if distance < 0:
-                            distances.append(distance)
-                        print (distance)
-                        print(f"Minimum border distance: {min(distances):,.0f}m.")
+                        distances.append(distance)
+                        distances.sort()
+                        print (distances)
+                        
 # --- NO CODE BELOW HERE ---
 
 # report runtime
