@@ -17,7 +17,7 @@ from pyproj import Geod
 world = read_file("data/natural-earth/ne_10m_admin_0_countries.shp")
 print(world.columns)
 names = world['NAME_EN']
-distances = [0]
+distances = []
 for a, country_a in world.iterrows():
       for b, country_b in world.iterrows():
             if country_a.geometry.touches(country_b.geometry):
@@ -25,17 +25,16 @@ for a, country_a in world.iterrows():
                 borders = country_a.geometry.intersection(country_b.geometry)
                 if borders.length > 0:
                     g = Geod(ellps='WGS84')
-                    for segment in borders.geoms:
+                    for segment in (borders.geoms if borders.geom_type == "MultiLineString" else [borders]):
                         start_longitude = segment.coords[0][0]
                         start_latitude = segment.coords[0][1]
                         end_longitude = segment.coords[1][0]
                         end_latitude = segment.coords[1][1]
                         print(f"from:{segment.coords[0]}\tto:{segment.coords[1]}")
                         distance = g.inv(start_longitude, start_latitude, end_longitude, end_latitude)[2]
-                        print (distance)
-                        distances.append((g.inv(start_longitude, start_latitude, end_longitude, end_latitude)[2], country_a['NAME_EN'], country_b['NAME_EN']))
-print(f"Minimum border distance: {min(distances)[0]:,.0f}m.")
-
+                        distances.append((g.inv(start_longitude, start_latitude, end_latitude, end_longitude), country_a['NAME_EN'], country_b['NAME_EN'])) 
+distances.sort()
+print (distances)
                         
                         
                         
