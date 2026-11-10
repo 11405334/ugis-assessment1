@@ -14,7 +14,6 @@ start_time = perf_counter()
 
 # libraries to measure border
 from time import perf_counter
-from geopandas import read_file
 from geopandas import read_file, GeoSeries
 from pyproj import Geod
 import shapely
@@ -22,6 +21,9 @@ import shapely
 #libraries for map
 
 from matplotlib_scalebar.scalebar import ScaleBar
+from matplotlib.pyplot import subplots, title, savefig
+from matplotlib.lines import Line2D
+from matplotlib.patches import Patch 
 
 
 # load shapefile data
@@ -59,7 +61,7 @@ minimum_distance = min(distances)
 print (minimum_distance)
 equal_area = "+proj=laea +lon_0=117.1582031 +lat_0=0 +datum=WGS84 +units=m +no_defs"
 # open the graticule dataset
-graticule = read_file("../../data/natural-earth/ne_110m_graticules_5.shp")
+graticule = read_file("data/natural-earth/ne_110m_graticules_5.shp")
 
 # create map axis object
 my_fig, my_ax = subplots(1, 1, figsize=(16, 10))
@@ -71,10 +73,10 @@ my_ax.axis('off')
 title = (f"The shortest international border is {cumulative_length / 1000:.2f} km long.")
 
 # project border
-border_series = GeoSeries(border, crs=world.crs).to_crs(equal_area)
+border_series = GeoSeries(borders, crs=world.crs).to_crs(equal_area)
 
 # extract the bounds from the (projected) GeoSeries Object
-minx, miny, maxx, maxy = border_series.geometry.iloc.bounds
+minx, miny, maxx, maxy = border_series.geometry.iloc[0].bounds
 
 # set bounds (10000m buffer around the border itself, to give us some context)
 buffer = 10000
@@ -107,14 +109,16 @@ graticule.to_crs(equal_area).plot(
 
 # save the result
 savefig('out/2.png', bbox_inches='tight')
+
+# add north arrow
+x, y, arrow_length = 0.98, 0.99, 0.1
+my_ax.annotate('N', xy=(x, y), xytext=(x, y-arrow_length),
+	arrowprops=dict(facecolor='black', width=5, headwidth=15),
+	ha='center', va='center', fontsize=20, xycoords=my_ax.transAxes)
+
+# add scalebar
+my_ax.add_artist(ScaleBar(dx=1, units="m", location="lower left", length_fraction=0.25))
 print("done!")
-
-
-
-
-                               
-
-
 
 # report runtime
 print(f"completed in: {perf_counter() - start_time} seconds")
