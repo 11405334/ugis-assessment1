@@ -31,16 +31,15 @@ country_a = None
 country_b = None
 for a, country_a in world.iterrows():
       for b, country_b in world.iterrows():
-            if country_a.geometry.intersects(country_b.geometry):
+            if a < b and country_a.geometry.intersects(country_b.geometry):
                 borders = country_a.geometry.intersection(country_b.geometry)
                 if borders.length > 0:
                     g = Geod(ellps='WGS84')
                     cumulative_length = 0
                     
-                    if borders.geom_type in ["MultiLineString"]:
-                       segments = list(borders.boundary.geoms)
-                    else:
-                           segments = [borders.boundary]
+                    if borders.geom_type == "MultiLineString":
+                      segments = list(borders.geoms) 
+                    else: segments = [borders]
 
                     for segment in segments:
                         if segment.geom_type == "LineString":
@@ -49,10 +48,10 @@ for a, country_a in world.iterrows():
                                 start_latitude = segment.coords[0][1]
                                 end_longitude = segment.coords[1][0]
                                 end_latitude = segment.coords[1][1]
-                                distance = g.inv(start_longitude, start_latitude, end_longitude, end_latitude)[2]
-                                distances.append(distance)
-minimum_borders = min(distances)
-print (minimum_borders)
+                                cumulative_length += g.geometry_length(segment)
+                                distances.append((cumulative_length, country_a['NAME_EN'], country_b['NAME_EN']))
+minimum_distance = min(distances)                              
+print (minimum_distance)
 
 
 
