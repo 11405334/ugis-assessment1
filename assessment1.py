@@ -26,18 +26,21 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Patch 
 
 
-# load shapefile data
+# load shapefile data containing country shapes
 world = read_file("data/natural-earth/ne_10m_admin_0_countries.shp")
 
 # print world data columns so we can look at which one to choose
 
-# english names as a variable
+# get list of country names
 names = world['NAME_EN']
 distances = []
+#definining two seprate countries
 country_a = None
 country_b = None
+#begin lloop to check which countries intersect and have a shared border
 for a, country_a in world.iterrows():
       for b, country_b in world.iterrows():
+#only check pairs which intersect eachother
             if a < b and country_a.geometry.intersects(country_b.geometry):
                 borders = country_a.geometry.intersection(country_b.geometry)
                 if borders.length > 0:
@@ -57,8 +60,11 @@ for a, country_a in world.iterrows():
                                 end_latitude = segment.coords[1][1]
                                 cumulative_length += g.geometry_length(segment)
                                 distances.append((cumulative_length, country_a['NAME_EN'], country_b['NAME_EN']))
-minimum_distance = min(distances)                              
+#calculate minimum border distance                                
+minimum_distance = min(distances)
+#print minimum border distance                              
 print (minimum_distance)
+# set projection for map 
 equal_area = "+proj=laea +lon_0=117.1582031 +lat_0=0 +datum=WGS84 +units=m +no_defs"
 # open the graticule dataset
 graticule = read_file("data/natural-earth/ne_110m_graticules_5.shp")
