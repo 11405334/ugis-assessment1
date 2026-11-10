@@ -83,6 +83,9 @@ buffer = 10000
 my_ax.set_xlim([minx - buffer, maxx + buffer])
 my_ax.set_ylim([miny - buffer, maxy + buffer])
 
+mys = world[world['NAME_EN'] == 'Malaysia']
+idn = world[world['NAME_EN'] == 'Indonesia']
+
 # plot data
 mys.to_crs(equal_area).plot(
     ax = my_ax,
